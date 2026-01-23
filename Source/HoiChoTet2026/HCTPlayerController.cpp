@@ -4,6 +4,7 @@
 #include "Blueprint/UserWidget.h"
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
+#include "HoiChoTet2026.h"
 #include "InputMappingContext.h"
 #include "Engine/Engine.h"
 
@@ -66,17 +67,17 @@ void AHCTPlayerController::SetupInputComponent()
 		if (MoveAction)
 		{
 			EnhancedInput->BindAction(MoveAction, ETriggerEvent::Triggered, this, &AHCTPlayerController::Move);
-			UE_LOG(LogTemp, Warning, TEXT("PCHoiChoTet: Move Action."));
+			UE_LOG(LogHoiChoTet2026, Warning, TEXT("PCHoiChoTet: Move Action."));
 		}
 		if (LookAction)
 		{
 			EnhancedInput->BindAction(LookAction, ETriggerEvent::Triggered, this, &AHCTPlayerController::Look);
-			UE_LOG(LogTemp, Warning, TEXT("PCHoiChoTet: Look Action."));
+			UE_LOG(LogHoiChoTet2026, Warning, TEXT("PCHoiChoTet: Look Action."));
 		}
 		if (PossessToggleAction)
 		{
 			EnhancedInput->BindAction(PossessToggleAction, ETriggerEvent::Started, this, &AHCTPlayerController::TogglePossess);
-			UE_LOG(LogTemp, Warning, TEXT("PCHoiChoTet: Possess Action."));
+			UE_LOG(LogHoiChoTet2026, Warning, TEXT("PCHoiChoTet: Possess Action."));
 		}
 		
 	}
@@ -114,7 +115,7 @@ void AHCTPlayerController::TogglePossess()
 {
 	if (!SavedPawn || !SavedPawn->IsValidLowLevel())
 	{
-		UE_LOG(LogTemp, Warning, TEXT("PCHoiChoTet: No valid pawn to possess."));
+		UE_LOG(LogHoiChoTet2026, Warning, TEXT("PCHoiChoTet: No valid pawn to possess."));
 		return;		
 	}
 	APawn* CurrentPawn = GetPawn();
@@ -122,13 +123,13 @@ void AHCTPlayerController::TogglePossess()
 	{
 		// unposses
 		UnPossess();
-		UE_LOG(LogTemp, Warning, TEXT("PCHoiChoTet: Unpossessed pawn."));
+		UE_LOG(LogHoiChoTet2026, Warning, TEXT("PCHoiChoTet: Unpossessed pawn."));
 	}
 	else
 	{
 		// possess
 		Possess(SavedPawn);
-		UE_LOG(LogTemp, Warning, TEXT("PCHoiChoTet: Possessed pawn %s"), *SavedPawn->GetName());
+		UE_LOG(LogHoiChoTet2026, Warning, TEXT("PCHoiChoTet: Possessed pawn %s"), *SavedPawn->GetName());
 	}
 }
 
