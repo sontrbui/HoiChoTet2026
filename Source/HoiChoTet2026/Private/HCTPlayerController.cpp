@@ -103,17 +103,24 @@ void AHCTPlayerController::Look(const FInputActionValue& Value)
 
 void AHCTPlayerController::TogglePossess()
 {
-	AHCTPawn* CurrentPawn = Cast<AHCTPawn>(GetPawn());
-	if (CurrentPawn)
+	if (CollidedPawnCandidate)
 	{
-		// switch overlapped and overlapping pawns
-		AHCTPawn* MidPawn = CurrentPawn->OverlappedPawn;
-		CurrentPawn->OverlappedPawn = CurrentPawn->OverlappingPawn;
-		CurrentPawn->OverlappingPawn = MidPawn;
-		Possess(CurrentPawn->OverlappingPawn);
-		
-		// UE_LOG(LogTemp, Warning, TEXT("Player now possesses %s"), GetPawn()->GetName());
+		APawn* CurrentPawn = GetPawn();
+		if (CurrentPawn)
+		{
+			
+			// Possess the collided pawn candidate
+			Possess(CollidedPawnCandidate);
+			UE_LOG(LogTemp, Warning, TEXT("Player possessed new pawn."));
+			
+			// Clear the candidate after possession
+			CollidedPawnCandidate = Cast<AHCTPawn>(CurrentPawn);
+		}
 	}
 	
 }
 
+void AHCTPlayerController::NotifyCollidedPawn(AHCTPawn* CollidedPawn)
+{
+	CollidedPawnCandidate = CollidedPawn;
+}

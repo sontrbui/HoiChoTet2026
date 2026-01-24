@@ -25,16 +25,6 @@ public:
 	/** Please add a variable description */
 	UPROPERTY(BlueprintReadOnly, VisibleAnywhere, Category="Default")
 	TObjectPtr<UStaticMeshComponent> StaticMesh;
-	
-	// Called when player presses the interact key to switch possession of pawn
-	void Interact();
-	
-	// Reference to the overlapping pawn
-	UPROPERTY()
-	class AHCTPawn* OverlappingPawn; // Pawn A, the pawn currently controlled by player
-	
-	UPROPERTY()
-	class AHCTPawn* OverlappedPawn; // Pawn B, a pawn on world
 
 protected:
 	// Called when the game starts or when spawned

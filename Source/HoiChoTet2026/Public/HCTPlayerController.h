@@ -20,6 +20,14 @@ class HOICHOTET2026_API AHCTPlayerController : public APlayerController
 	
 public:
 	virtual void SetupInputComponent() override;
+	
+	// Called by a pawn when it detects a player-controlled pawn has collided with it.
+	UFUNCTION()
+	void NotifyCollidedPawn(AHCTPawn* CollidedPawn);
+
+	// Stores the last collided pawn pointer received from a pawn.
+	UPROPERTY()
+	AHCTPawn* CollidedPawnCandidate = nullptr;
 
 protected:
 	virtual void BeginPlay() override;

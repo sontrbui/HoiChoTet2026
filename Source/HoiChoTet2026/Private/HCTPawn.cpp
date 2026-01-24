@@ -5,6 +5,7 @@
 
 #include "Components/BoxComponent.h"
 #include "GameFramework/FloatingPawnMovement.h"
+#include "HoiChoTet2026/Public/HCTPlayerController.h"
 
 // Sets default values
 AHCTPawn::AHCTPawn()
@@ -41,7 +42,6 @@ AHCTPawn::AHCTPawn()
 	BoxCollision->OnComponentEndOverlap.AddDynamic(this, &AHCTPawn::OnBoxEndOverlap);
 	
 	bPlayerInside = false;
-	OverlappingPawn = nullptr;
 }
 
 // Called when the game starts or when spawned
@@ -61,8 +61,17 @@ void AHCTPawn::OnBoxBeginOverlap(UPrimitiveComponent* OverlappedComp, AActor* Ot
 	if (PawnActor && PawnActor->IsPlayerControlled())
 	{
 		bPlayerInside = true;
-		OverlappingPawn = PawnActor;
 		UE_LOG(LogTemp, Warning, TEXT("Player entered possession zone."));
+
+		// Notify the player's controller about this collided pawn (this)
+		if (AController* Ctrl = PawnActor->GetController())
+		{
+			AHCTPlayerController* PC = Cast<AHCTPlayerController>(Ctrl);
+			if (PC)
+			{
+				PC->NotifyCollidedPawn(this);
+			}
+		}
 	}
 }
 
@@ -74,17 +83,17 @@ void AHCTPawn::OnBoxEndOverlap(UPrimitiveComponent* OverlappedComp, AActor* Othe
 	if (PawnActor && PawnActor->IsPlayerControlled())
 	{
 		bPlayerInside = false;
-		OverlappingPawn = nullptr;
 		UE_LOG(LogTemp, Warning, TEXT("Player left possession zone."));
-	}
-}
-
-// call on Pawn B when Pawn A move into box collision of Pawn B
-void AHCTPawn::Interact()
-{
-	if (bPlayerInside && OverlappingPawn)
-	{
-		OverlappingPawn->OverlappedPawn = this;
+		
+		// Notify the player's controller about this collided pawn (this)
+		if (AController* Ctrl = PawnActor->GetController())
+		{
+			AHCTPlayerController* PC = Cast<AHCTPlayerController>(Ctrl);
+			if (PC)
+			{
+				PC->NotifyCollidedPawn(nullptr);
+			}
+		}
 	}
 }
 
