@@ -26,6 +26,7 @@ protected:
 	void Move(const FInputActionValue& Value);
 	void Look(const FInputActionValue& Value);
 	
+	
 	UPROPERTY()
 	UUserWidget* PCOwnedWidgetInstance;
 	
@@ -44,7 +45,4 @@ protected:
 private:
 	UFUNCTION()
 	void TogglePossess();
-	
-	UPROPERTY()
-	APawn* SavedPawn = nullptr;
 };
