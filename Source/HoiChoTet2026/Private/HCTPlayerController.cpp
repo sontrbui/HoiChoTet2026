@@ -1,28 +1,20 @@
 // Source/HoiChoTet2026/PCHoiChoTet.cpp
-#include "HCTPlayerController.h"
-#include "HCTHUD.h"
+
+#include "HoiChoTet2026/Public/HCTPlayerController.h"
+
+#include "HoiChoTet2026/Public/HCTHUD.h"
 #include "Blueprint/UserWidget.h"
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
-#include "HoiChoTet2026.h"
+#include "HoiChoTet2026/HoiChoTet2026.h"
 #include "InputMappingContext.h"
 #include "Engine/Engine.h"
+#include "HoiChoTet2026/Public/HCTPawn.h"
 
 void AHCTPlayerController::BeginPlay()
 {
 	Super::BeginPlay();
 	check(GEngine != nullptr);
-	
-	// saved pawn to repossess
-	SavedPawn = GetPawn();
-	if (SavedPawn)
-	{
-		UE_LOG(LogTemp, Warning, TEXT("PCHoiChoTet: Saved pawn %s for re-possession."), *SavedPawn->GetName());
-	}
-	else
-	{
-		UE_LOG(LogTemp, Warning, TEXT("PCHoiChoTet: No pawn to save at BeginPlay."));
-	}
 
 	AHCTHUD* HUDHoiChoTet = Cast<AHCTHUD>(GetHUD());
 	if (!HUDHoiChoTet)
@@ -109,27 +101,19 @@ void AHCTPlayerController::Look(const FInputActionValue& Value)
 	}
 }
 
-
-
 void AHCTPlayerController::TogglePossess()
 {
-	if (!SavedPawn || !SavedPawn->IsValidLowLevel())
-	{
-		UE_LOG(LogHoiChoTet2026, Warning, TEXT("PCHoiChoTet: No valid pawn to possess."));
-		return;		
-	}
-	APawn* CurrentPawn = GetPawn();
+	AHCTPawn* CurrentPawn = Cast<AHCTPawn>(GetPawn());
 	if (CurrentPawn)
 	{
-		// unposses
-		UnPossess();
-		UE_LOG(LogHoiChoTet2026, Warning, TEXT("PCHoiChoTet: Unpossessed pawn."));
+		// switch overlapped and overlapping pawns
+		AHCTPawn* MidPawn = CurrentPawn->OverlappedPawn;
+		CurrentPawn->OverlappedPawn = CurrentPawn->OverlappingPawn;
+		CurrentPawn->OverlappingPawn = MidPawn;
+		Possess(CurrentPawn->OverlappingPawn);
+		
+		// UE_LOG(LogTemp, Warning, TEXT("Player now possesses %s"), GetPawn()->GetName());
 	}
-	else
-	{
-		// possess
-		Possess(SavedPawn);
-		UE_LOG(LogHoiChoTet2026, Warning, TEXT("PCHoiChoTet: Possessed pawn %s"), *SavedPawn->GetName());
-	}
+	
 }
 

@@ -1,14 +1,15 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
 
-#include "HCTHUD.h"
+
+#include "HoiChoTet2026/Public/HCTHUD.h"
 #include "UObject/ConstructorHelpers.h"
 #include "Blueprint/UserWidget.h"
 
 AHCTHUD::AHCTHUD()
 {
 	// You can set default widget class here if needed
-	static ConstructorHelpers::FClassFinder<UUserWidget> WidgetClass(TEXT("/Game/WBP_WidgetHCT.WBP_WidgetHCT_C"));
+	static ConstructorHelpers::FClassFinder<UUserWidget> WidgetClass(TEXT("/Game/Widgets/WBP_WidgetHCT.WBP_WidgetHCT_C"));
 	// append _C for Blueprint asset
 	if (WidgetClass.Succeeded())
 	{
