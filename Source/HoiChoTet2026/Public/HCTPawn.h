@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "GameplayTagContainer.h"
 #include "GameFramework/Pawn.h"
 #include "HCTPawn.generated.h"
 
@@ -25,6 +26,10 @@ public:
 	/** Please add a variable description */
 	UPROPERTY(BlueprintReadOnly, VisibleAnywhere, Category="Default")
 	TObjectPtr<UStaticMeshComponent> StaticMesh;
+	
+	// add game tag to pawn
+	UPROPERTY(BlueprintReadOnly, VisibleAnywhere, Category="Game Tag")
+	FGameplayTagContainer PawnGameTag;
 
 protected:
 	// Called when the game starts or when spawned

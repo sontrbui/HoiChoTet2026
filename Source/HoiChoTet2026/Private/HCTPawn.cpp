@@ -3,6 +3,7 @@
 
 #include "HoiChoTet2026/Public/HCTPawn.h"
 
+#include "PawnGameTag.h"
 #include "Components/BoxComponent.h"
 #include "GameFramework/FloatingPawnMovement.h"
 #include "HoiChoTet2026/Public/HCTPlayerController.h"
@@ -42,6 +43,8 @@ AHCTPawn::AHCTPawn()
 	BoxCollision->OnComponentEndOverlap.AddDynamic(this, &AHCTPawn::OnBoxEndOverlap);
 	
 	bPlayerInside = false;
+	
+	PawnGameTag.AddTag(Pawn_Possessable);
 }
 
 // Called when the game starts or when spawned

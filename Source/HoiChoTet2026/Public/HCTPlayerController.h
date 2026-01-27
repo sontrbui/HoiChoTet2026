@@ -19,6 +19,7 @@ class HOICHOTET2026_API AHCTPlayerController : public APlayerController
 	GENERATED_BODY()
 	
 public:
+	virtual void BeginPlay() override;
 	virtual void SetupInputComponent() override;
 	
 	// Called by a pawn when it detects a player-controlled pawn has collided with it.
@@ -30,10 +31,15 @@ public:
 	AHCTPawn* CollidedPawnCandidate = nullptr;
 
 protected:
-	virtual void BeginPlay() override;
+	
 	void Move(const FInputActionValue& Value);
 	void Look(const FInputActionValue& Value);
 	
+	UFUNCTION()
+	void PossesNearestPawns();
+	
+	UFUNCTION()
+	AHCTPawn* FindNearestPossessablePawn(TArray<AHCTPawn*>& Pawns);
 	
 	UPROPERTY()
 	UUserWidget* PCOwnedWidgetInstance;
