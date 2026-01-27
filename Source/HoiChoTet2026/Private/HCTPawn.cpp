@@ -3,9 +3,12 @@
 
 #include "HoiChoTet2026/Public/HCTPawn.h"
 
+#include "EnhancedInputComponent.h"
+#include "EnhancedInputSubsystems.h"
 #include "PawnGameTag.h"
 #include "Components/BoxComponent.h"
 #include "GameFramework/FloatingPawnMovement.h"
+#include "HoiChoTet2026/HoiChoTet2026.h"
 #include "HoiChoTet2026/Public/HCTPlayerController.h"
 
 // Sets default values
@@ -59,7 +62,7 @@ void AHCTPawn::BeginPlay()
 void AHCTPawn::OnBoxBeginOverlap(UPrimitiveComponent* OverlappedComp, AActor* OtherActor,
 	UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
 {
-	// OtherActor is Pawn A, the pawn currently controlled by player
+	// OtherActor is Pawn A currently controlled by player
 	AHCTPawn* PawnActor = Cast<AHCTPawn>(OtherActor);
 	if (PawnActor && PawnActor->IsPlayerControlled())
 	{
@@ -100,6 +103,24 @@ void AHCTPawn::OnBoxEndOverlap(UPrimitiveComponent* OverlappedComp, AActor* Othe
 	}
 }
 
+void AHCTPawn::MakePawnBigger()
+{
+	this->SetActorScale3D(this->GetActorScale3D() * 2.0f);
+	if (GEngine)
+	{
+		GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Green, TEXT("MakePawnBigger called"));
+	}
+}
+
+void AHCTPawn::MakePawnSmaller()
+{
+	this->SetActorScale3D(this->GetActorScale3D() * 0.5f);
+	if (GEngine)
+	{
+		GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Green, TEXT("MakePawnSmaller called"));
+	}
+}
+
 // Called every frame
 void AHCTPawn::Tick(float DeltaTime)
 {
@@ -112,5 +133,18 @@ void AHCTPawn::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
 	Super::SetupPlayerInputComponent(PlayerInputComponent);
 
+	if (UEnhancedInputComponent* EnhancedInput = Cast<UEnhancedInputComponent>(PlayerInputComponent))
+	{
+		if (MakePawnBiggerAction)
+		{
+			EnhancedInput->BindAction(MakePawnBiggerAction, ETriggerEvent::Triggered, this, &AHCTPawn::MakePawnBigger);
+			UE_LOG(LogHoiChoTet2026, Warning, TEXT("HCTPawn: MakePawnBigger Action bound."));
+		}
+		if (MakePawnSmallerAction)
+		{
+			EnhancedInput->BindAction(MakePawnSmallerAction, ETriggerEvent::Triggered, this, &AHCTPawn::MakePawnSmaller);
+			UE_LOG(LogHoiChoTet2026, Warning, TEXT("HCTPawn: MakePawnSmaller Action bound."));
+		}
+	}
 }
 

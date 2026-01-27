@@ -73,7 +73,7 @@ void AHCTPlayerController::SetupInputComponent()
 		}
 		if (PossessToggleAction)
 		{
-			EnhancedInput->BindAction(PossessToggleAction, ETriggerEvent::Started, this, &AHCTPlayerController::TogglePossess);
+			EnhancedInput->BindAction(PossessToggleAction, ETriggerEvent::Started, this, &AHCTPlayerController::ToggleBoxOverlappedPossess);
 			UE_LOG(LogHoiChoTet2026, Warning, TEXT("PCHoiChoTet: Possess Action."));
 		}
 		
@@ -189,19 +189,21 @@ void AHCTPlayerController::PossesNearestPawns()
 }
 
 
-void AHCTPlayerController::TogglePossess()
+void AHCTPlayerController::ToggleBoxOverlappedPossess()
 {
 	if (CollidedPawnCandidate)
 	{
 		APawn* CurrentPawn = GetPawn();
 		if (CurrentPawn)
 		{
-			
-			// Possess the collided pawn candidate
 			Possess(CollidedPawnCandidate);
-			UE_LOG(LogTemp, Warning, TEXT("Player possessed new pawn."));
+			if (GEngine)
+			{
+				const FString Msg = FString::Printf(TEXT("Player possessed new pawn: %s."), *CollidedPawnCandidate->GetName());
+				GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Green, Msg);
+			}
 			
-			// Clear the candidate after possession
+			// Switch pointer to the previously possessed pawn
 			CollidedPawnCandidate = Cast<AHCTPawn>(CurrentPawn);
 		}
 	}

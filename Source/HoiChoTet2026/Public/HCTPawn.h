@@ -4,14 +4,16 @@
 
 #include "CoreMinimal.h"
 #include "GameplayTagContainer.h"
+#include "IPawnScaling.h"
 #include "GameFramework/Pawn.h"
 #include "HCTPawn.generated.h"
 
+class UInputAction;
 class UBoxComponent;
 class UFloatingPawnMovement;
 
 UCLASS()
-class HOICHOTET2026_API AHCTPawn : public APawn
+class HOICHOTET2026_API AHCTPawn : public APawn, public IIPawnScaling
 {
 	GENERATED_BODY()
 
@@ -30,6 +32,13 @@ public:
 	// add game tag to pawn
 	UPROPERTY(BlueprintReadOnly, VisibleAnywhere, Category="Game Tag")
 	FGameplayTagContainer PawnGameTag;
+	
+	// Input actions for scaling Pawn
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Input")
+	UInputAction* MakePawnBiggerAction;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Input")
+	UInputAction* MakePawnSmallerAction;
 
 protected:
 	// Called when the game starts or when spawned
@@ -60,6 +69,10 @@ protected:
 		UPrimitiveComponent* OtherComp,
 		int32 OtherBodyIndex
 	);
+	
+	// Scaling functions
+	virtual void MakePawnBigger() override;
+	virtual void MakePawnSmaller() override;
 
 public:	
 	// Called every frame

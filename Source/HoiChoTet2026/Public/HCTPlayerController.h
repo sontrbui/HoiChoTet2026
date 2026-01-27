@@ -58,5 +58,5 @@ protected:
 	
 private:
 	UFUNCTION()
-	void TogglePossess();
+	void ToggleBoxOverlappedPossess();
 };
