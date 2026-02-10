@@ -2,7 +2,7 @@
 
 
 
-#include "HoiChoTet2026/Public/HCTHUD.h"
+#include "HoiChoTet2026/Public/Framework/HCTHUD.h"
 #include "UObject/ConstructorHelpers.h"
 #include "Blueprint/UserWidget.h"
 
