@@ -1,15 +1,15 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
 
-#include "HoiChoTet2026/Public/HCTPawn.h"
+#include "HoiChoTet2026/Public/Framework/HCTPawn.h"
 
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
-#include "PawnGameTag.h"
+#include "GameTag/PawnGameTag.h"
 #include "Components/BoxComponent.h"
 #include "GameFramework/FloatingPawnMovement.h"
 #include "HoiChoTet2026/HoiChoTet2026.h"
-#include "HoiChoTet2026/Public/HCTPlayerController.h"
+#include "HoiChoTet2026/Public/Framework/HCTPlayerController.h"
 
 // Sets default values
 AHCTPawn::AHCTPawn()

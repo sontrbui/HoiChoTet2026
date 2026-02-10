@@ -4,7 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "GameplayTagContainer.h"
-#include "IPawnScaling.h"
+#include "Interface/IPawnScaling.h"
 #include "GameFramework/Pawn.h"
 #include "HCTPawn.generated.h"
 

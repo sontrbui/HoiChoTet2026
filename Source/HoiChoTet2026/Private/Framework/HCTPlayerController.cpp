@@ -1,17 +1,17 @@
 // Source/HoiChoTet2026/PCHoiChoTet.cpp
 
-#include "HoiChoTet2026/Public/HCTPlayerController.h"
+#include "HoiChoTet2026/Public/Framework/HCTPlayerController.h"
 #include "Kismet/GameplayStatics.h"
-#include "HoiChoTet2026/Public/HCTHUD.h"
+#include "HoiChoTet2026/Public/Framework/HCTHUD.h"
 #include "Blueprint/UserWidget.h"
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
 #include "HoiChoTet2026/HoiChoTet2026.h"
 #include "InputMappingContext.h"
-#include "PawnGameTag.h"
+#include "GameTag/PawnGameTag.h"
 #include "Engine/Engine.h"
 #include "GameFramework/PlayerStart.h"
-#include "HoiChoTet2026/Public/HCTPawn.h"
+#include "HoiChoTet2026/Public/Framework/HCTPawn.h"
 
 void AHCTPlayerController::BeginPlay()
 {
@@ -52,7 +52,7 @@ void AHCTPlayerController::BeginPlay()
 	}
 	
 	// possess the nearest pawn from player start
-	PossesNearestPawns();
+	// PossesNearestPawns();
 }
 
 void AHCTPlayerController::SetupInputComponent()

@@ -17,6 +17,11 @@ class HOICHOTET2026_API AHCTGameMode : public AGameModeBase
 public:
 	AHCTGameMode();
 	
+	// Allow designers to pick a pawn class in the editor (per-level or per-default object)
+	// If set, this will be assigned to DefaultPawnClass at StartPlay.
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "GameMode")
+	TSubclassOf<APawn> DefaultPawnClassEditable;
+	
 protected:
 	virtual void StartPlay() override;
 };
